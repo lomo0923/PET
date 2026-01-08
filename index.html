@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet 一家人</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+
+        :root {
+            --primary-orange: #FF9F43; /* 活力橘 */
+            --primary-yellow: #FECA57; /* 活潑黃 */
+            --primary-green: #1DD1A1;  /* 草地綠 */
+            --primary-blue: #54A0FF;   /* 晴空藍 */
+            --bg-cream: #FFFBF0;       /* 奶油底色 */
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: #2D3748;
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        /* 頂部導航 - 更有層次感 */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 70px;
+            background: white;
+            z-index: 1000;
+            border-bottom: 4px solid #F1F2F6;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            justify-content: space-between;
+        }
+
+        .container {
+            padding-top: 90px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* 側邊選單 - 深藍活力風 */
+        #sidebar {
+            position: fixed;
+            top: 0; left: -280px;
+            width: 280px;
+            height: 100%;
+            background: #4834D4; /* 寶石藍 */
+            z-index: 2100;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            padding: 30px;
+            border-radius: 0 40px 40px 0;
+        }
+
+        #sidebar.active { left: 0; }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(72, 52, 212, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 2050;
+        }
+
+        /* 彈窗樣式 - 圓滾滾的感覺 */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 40px; /* 超大圓角 */
+            padding: 30px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 6px solid var(--primary-yellow);
+        }
+
+        /* 活力卡片設計 */
+        .cute-card {
+            background: white;
+            border-radius: 30px;
+            border: 3px solid #F1F2F6;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 8px 8px 0px #F1F2F6; /* 塊狀投影，更有插畫感 */
+            transition: 0.2s;
+        }
+
+        .cute-card:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #F1F2F6;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 900;
+            color: #2D3436;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            border: 3px solid #F1F2F6;
+            border-radius: 18px;
+            padding: 12px 16px;
+            outline: none;
+            font-weight: 700;
+            background: #F9FAFB;
+        }
+
+        .form-input:focus { border-color: var(--primary-blue); background: white; }
+
+        .category-tab {
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 900;
+            border: 3px solid #F1F2F6;
+            background: white;
+            color: #636E72;
+            transition: 0.3s;
+        }
+
+        .category-tab.active {
+            background: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.4);
+        }
+
+        /* 時間軸裝飾 */
+        .timeline-item {
+            position: relative;
+            padding-left: 35px;
+            border-left: 4px dashed #DFE6E9;
+            margin-left: 12px;
+            padding-bottom: 25px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -14px; top: 0;
+            width: 24px; height: 24px;
+            background: white;
+            border: 5px solid var(--primary-green);
+            border-radius: 50%;
+        }
+
+        /* 底部導航 - 繽紛浮動 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px; left: 20px; right: 20px;
+            height: 75px;
+            background: #2D3436;
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-item { color: #636E72; font-size: 24px; cursor: pointer; transition: 0.3s; }
+        .nav-item.active { color: var(--primary-yellow); transform: scale(1.2); }
+
+        .btn-action { width: 40px; height: 40px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .btn-edit { background: #E3F2FD; color: #0984E3; border: 2px solid #74B9FF; }
+        .btn-delete { background: #FFEBEE; color: #D63031; border: 2px solid #FF7675; }
+
+        .pet-group-header {
+            background: white;
+            border: 3px solid #F1F2F6;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: 900;
+            color: #2D3436;
+            box-shadow: 4px 4px 0px #F1F2F6;
+        }
+
+        /* 自定義按鈕風格 */
+        .btn-main {
+            background: var(--primary-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 18px;
+            font-weight: 900;
+            box-shadow: 0 4px 0px #10AC84;
+            transition: 0.1s;
+        }
+        .btn-main:active { transform: translateY(3px); box-shadow: 0 1px 0px #10AC84; }
+
+    </style>
+</head>
+<body>
+
+    <!-- 側邊選單 -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div id="sidebar">
+        <div class="flex flex-col h-full">
+            <div class="mb-12">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-indigo-600 text-3xl mb-4 shadow-xl">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <h3 class="text-2xl font-black italic">PetPulse!</h3>
+            </div>
+            <ul class="space-y-8">
+                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-home w-8"></i> 首頁回顧</li>
+                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-dog w-8"></i> 毛孩大軍</li>
+                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-medal w-8"></i> 成就解鎖</li>
+                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-heart w-8"></i> 愛心紀錄</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 彈窗系統 -->
+    <div id="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-gray-800" id="modal-title">標題</h3>
+                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-500 text-xl font-black">&times;</button>
+            </div>
+            <div id="modal-body" class="space-y-6">
+                <!-- 由 JS 生成 -->
+            </div>
+            <div class="mt-10 flex gap-4">
+                <button onclick="closeModal()" class="flex-1 py-4 bg-gray-100 rounded-2xl font-black text-gray-500">下次再說</button>
+                <button onclick="closeModal()" class="flex-1 py-4 bg-blue-500 text-white rounded-2xl font-black shadow-[0_5px_0_#0984E3] active:translate-y-1 active:shadow-none transition-all">太棒了，儲存！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁首 -->
+    <header>
+        <div class="flex items-center gap-4">
+            <button onclick="toggleSidebar()" class="w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center text-white shadow-[0_4px_0_#341f97] active:translate-y-1 active:shadow-none transition-all">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <span class="font-black text-2xl tracking-tighter text-gray-800 uppercase">Pet<span class="text-orange-500">Pulse</span>✨</span>
+        </div>
+        <!-- 已移除右上角頭像圖案 -->
+    </header>
+
+    <main class="container">
+        <!-- 1. 寵物檔案 -->
+        <section class="mb-10">
+            <div class="flex justify-between items-center mb-5 px-1">
+                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
+                    <span class="w-8 h-8 bg-green-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-id-card"></i></span>
+                    毛小孩
+                </h2>
+                <button onclick="openPetModal()" class="text-green-600 text-sm font-black bg-green-100 border-2 border-green-200 px-4 py-2 rounded-2xl active:scale-95 transition-all">
+                    + 新成員
+                </button>
+            </div>
+
+            <div class="cute-card">
+                <div class="flex items-center justify-between">
+                    <div class="flex gap-5 items-center">
+                        <div class="w-20 h-20 rounded-3xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-4xl border-4 border-white shadow-lg">
+                            <i class="fas fa-cat"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-2xl font-black">Mochi</h3>
+                                <span class="bg-blue-500 text-white text-[10px] px-3 py-1 rounded-full font-black">小男生</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-bold mt-1"># CAT-MOCHI-01</p>
+                            <div class="inline-block bg-orange-100 text-orange-600 text-xs font-black px-3 py-1 rounded-lg mt-2">
+                                🎂 2022-05-12 (2歲)
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openPetModal('Mochi')" class="btn-action btn-edit">
+                        <i class="fas fa-magic"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 保健品管理 -->
+        <section class="mb-10">
+            <div class="flex justify-between items-center mb-5 px-1">
+                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
+                    <span class="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-pills"></i></span>
+                    營養補給站
+                </h2>
+                <button onclick="openSupplementModal()" class="btn-main">
+                    + 增加補品
+                </button>
+            </div>
+
+            <div class="flex gap-3 mb-6 overflow-x-auto pb-4 no-scrollbar">
+                <button class="category-tab active" onclick="selectTab(this)">所有寶貝</button>
+                <button class="category-tab" onclick="selectTab(this)">Mochi 🐈</button>
+                <button class="category-tab" onclick="selectTab(this)">小黑 🐕</button>
+            </div>
+
+            <div class="cute-card" style="border-left: 10px solid var(--primary-green);">
+                <div class="flex justify-between items-start">
+                    <div class="flex gap-4">
+                        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-500 text-2xl border-2 border-green-100">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-black text-gray-800">強力益生菌</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded-md">1 匙 / 份</span>
+                                <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded-md">早・晚</span>
+                            </div>
+                            <p class="text-xs text-green-600 font-black mt-2 italic">「 混入晚餐罐頭中食用 」</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openSupplementModal('強力益生菌')" class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-action btn-delete" onclick="confirm('真的要跟這個補品說再見嗎？')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 今日日程 -->
+        <section class="mb-10">
+            <div class="flex justify-between items-center mb-5 px-1">
+                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
+                    <span class="w-8 h-8 bg-orange-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-star"></i></span>
+                    今日大計畫
+                </h2>
+                <button onclick="openScheduleModal()" class="bg-yellow-400 text-gray-800 px-5 py-2.5 rounded-2xl text-sm font-black shadow-[0_4px_0_#d1a507] active:translate-y-1 active:shadow-none transition-all">
+                    + 安排行程
+                </button>
+            </div>
+
+            <!-- Mochi -->
+            <div class="mb-8">
+                <div class="pet-group-header">
+                    <span class="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-white text-[10px]"><i class="fas fa-cat"></i></span>
+                    Mochi 的小日常
+                </div>
+                <div class="cute-card">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="text-sm font-black text-green-500 bg-green-50 px-3 py-1 rounded-full">08:30 早餐時刻</span>
+                        <div class="bg-gray-50 p-5 rounded-3xl mt-4 border-2 border-dashed border-gray-200">
+                            <p class="font-black text-gray-700 mb-3 text-lg">美味大餐 & 補品</p>
+                            <div class="flex flex-wrap gap-3">
+                                <label class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border-2 border-green-400 text-sm font-black text-green-600 shadow-sm cursor-pointer active:scale-95 transition-all">
+                                    <input type="checkbox" class="w-5 h-5 accent-green-500"> 益生菌 (1匙)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="padding-bottom: 0;">
+                        <div class="timeline-dot" style="border-color: var(--primary-blue);"></div>
+                        <span class="text-sm font-black text-blue-500 bg-blue-50 px-3 py-1 rounded-full">19:00 放鬆時間</span>
+                        <div class="bg-blue-50/50 p-5 rounded-3xl mt-4 border-2 border-dashed border-blue-200">
+                            <p class="font-black text-gray-700 text-lg">梳毛毛 & 玩躲貓貓</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 小黑 -->
+            <div>
+                <div class="pet-group-header">
+                    <span class="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-white text-[10px]"><i class="fas fa-dog"></i></span>
+                    小黑 的小日常
+                </div>
+                <div class="cute-card">
+                    <div class="timeline-item" style="border-left-color: var(--primary-orange); padding-bottom: 0;">
+                        <div class="timeline-dot" style="border-color: var(--primary-orange);"></div>
+                        <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full">11:00 外出冒險</span>
+                        <div class="bg-orange-50/50 p-5 rounded-3xl mt-4 border-2 border-dashed border-orange-200">
+                            <p class="font-black text-gray-700 text-lg">公園跑跑大作戰 🌳</p>
+                            <p class="text-xs text-orange-600 font-bold mt-2">✨ 裝備確認：牽繩、飲用水、點心</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 導航列 -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" onclick="setActiveNav(this)"><i class="fas fa-home"></i></a>
+        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-bone"></i></a>
+        <div onclick="openScheduleModal()" class="w-16 h-16 bg-orange-500 rounded-3xl flex items-center justify-center text-white shadow-[0_6px_0_#d35400] -mt-10 border-4 border-white active:translate-y-1 active:shadow-none transition-all">
+            <i class="fas fa-plus text-2xl"></i>
+        </div>
+        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-calendar-alt"></i></a>
+        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-user-circle"></i></a>
+    </nav>
+
+    <script>
+        // 側邊欄控制
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+        }
+
+        // 導航啟動
+        function setActiveNav(el) {
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // 標籤切換
+        function selectTab(el) {
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // 彈窗邏輯
+        const modal = document.getElementById('modal-overlay');
+        const modalBody = document.getElementById('modal-body');
+        const modalTitle = document.getElementById('modal-title');
+
+        function openModal() { modal.style.display = 'flex'; }
+        function closeModal() { modal.style.display = 'none'; }
+
+        // --- 表單生成 ---
+
+        function openPetModal(name = '') {
+            modalTitle.innerText = name ? '✨ 修改毛孩資訊' : '🐶 新增毛孩檔案';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label>種類</label>
+                    <div class="flex gap-4">
+                        <button class="flex-1 py-4 border-4 border-yellow-400 bg-yellow-50 rounded-2xl text-yellow-700 font-black shadow-[0_4px_0_#FECA57]">貓咪</button>
+                        <button class="flex-1 py-4 border-4 border-gray-100 rounded-2xl text-gray-400 font-black">狗狗</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label>超酷名字</label>
+                        <input type="text" class="form-input" placeholder="叫什麼好呢？" value="${name}">
+                    </div>
+                    <div class="form-group">
+                        <label>性別</label>
+                        <select class="form-input">
+                            <option>小男生</option>
+                            <option>小女生</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>寵物身分證 ID</label>
+                    <input type="text" class="form-input" placeholder="例：PET-12345">
+                </div>
+                <div class="form-group">
+                    <label>重要生日</label>
+                    <input type="date" class="form-input">
+                </div>
+            `;
+            openModal();
+        }
+
+        function openSupplementModal(sName = '') {
+            modalTitle.innerText = sName ? '✨ 修改補品資訊' : '💊 新增營養補充';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label>誰要吃的？</label>
+                    <select class="form-input">
+                        <option>Mochi</option>
+                        <option>小黑</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>補品名稱</label>
+                    <input type="text" class="form-input" placeholder="例如：魚油、化毛膏" value="${sName}">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label>每次劑量</label>
+                        <input type="number" class="form-input" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>單位</label>
+                        <select class="form-input">
+                            <option>匙</option>
+                            <option>克 (g)</option>
+                            <option>顆</option>
+                            <option>ml</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>哪時候吃？ (可複選)</label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
+                            <input type="checkbox" checked class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">早上</span>
+                        </label>
+                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
+                            <input type="checkbox" class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">中午</span>
+                        </label>
+                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
+                            <input type="checkbox" checked class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">晚上</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>每天幾次？</label>
+                    <input type="number" class="form-input" value="2">
+                </div>
+                <div class="form-group">
+                    <label>怎麼吃最好？ (備註)</label>
+                    <input type="text" class="form-input" placeholder="例：拌入罐頭、飯後吃">
+                </div>
+            `;
+            openModal();
+        }
+
+        function openScheduleModal() {
+            modalTitle.innerText = '⭐ 安排今日大計畫';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label>為誰安排？</label>
+                    <select class="form-input">
+                        <option>Mochi</option>
+                        <option>小黑</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label>幾點開始？</label>
+                        <input type="time" class="form-input" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label>任務種類</label>
+                        <select class="form-input">
+                            <option>🍽️ 吃大餐</option>
+                            <option>🌳 外出玩耍</option>
+                            <option>🚿 洗香香/梳毛</option>
+                            <option>💊 補給營養</option>
+                            <option>🩺 醫生看診</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>活動內容說明</label>
+                    <input type="text" class="form-input" placeholder="要做什麼呢？">
+                </div>
+                <div class="form-group">
+                    <label>要配補品嗎？</label>
+                    <div class="p-4 bg-yellow-50 rounded-2xl border-2 border-dashed border-yellow-200">
+                        <label class="flex items-center gap-3 text-sm font-black"><input type="checkbox"> 益生菌 (Mochi)</label>
+                    </div>
+                </div>
+            `;
+            openModal();
+        }
+    </script>
+
+</body>
+</html>
