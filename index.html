@@ -10,11 +10,11 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
 
         :root {
-            --primary-orange: #FF9F43; /* 活力橘 */
-            --primary-yellow: #FECA57; /* 活潑黃 */
-            --primary-green: #1DD1A1;  /* 草地綠 */
-            --primary-blue: #54A0FF;   /* 晴空藍 */
-            --bg-cream: #FFFBF0;       /* 奶油底色 */
+            --primary-orange: #FF9F43;
+            --primary-yellow: #FECA57;
+            --primary-green: #1DD1A1;
+            --primary-blue: #54A0FF;
+            --bg-cream: #FFFBF0;
         }
 
         body {
@@ -26,7 +26,6 @@
             overflow-x: hidden;
         }
 
-        /* 頂部導航 - 更有層次感 */
         header {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -37,41 +36,17 @@
             display: flex;
             align-items: center;
             padding: 0 20px;
-            justify-content: space-between;
+            justify-content: center;
         }
 
         .container {
             padding-top: 90px;
             padding-left: 20px;
             padding-right: 20px;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        /* 側邊選單 - 深藍活力風 */
-        #sidebar {
-            position: fixed;
-            top: 0; left: -280px;
-            width: 280px;
-            height: 100%;
-            background: #4834D4; /* 寶石藍 */
-            z-index: 2100;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            color: white;
-            padding: 30px;
-            border-radius: 0 40px 40px 0;
-        }
-
-        #sidebar.active { left: 0; }
-
-        .sidebar-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(72, 52, 212, 0.3);
-            backdrop-filter: blur(4px);
-            z-index: 2050;
-        }
-
-        /* 彈窗樣式 - 圓滾滾的感覺 */
         #modal-overlay {
             display: none;
             position: fixed;
@@ -81,35 +56,32 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            backdrop-filter: blur(4px);
         }
 
         .modal-content {
             background: white;
             width: 100%;
             max-width: 450px;
-            border-radius: 40px; /* 超大圓角 */
+            border-radius: 40px;
             padding: 30px;
             max-height: 85vh;
             overflow-y: auto;
             border: 6px solid var(--primary-yellow);
         }
 
-        /* 活力卡片設計 */
         .cute-card {
             background: white;
             border-radius: 30px;
             border: 3px solid #F1F2F6;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 8px 8px 0px #F1F2F6; /* 塊狀投影，更有插畫感 */
+            box-shadow: 8px 8px 0px #F1F2F6;
             transition: 0.2s;
+            position: relative;
         }
 
-        .cute-card:active {
-            transform: translate(4px, 4px);
-            box-shadow: 2px 2px 0px #F1F2F6;
-        }
-
+        .form-group { margin-bottom: 16px; }
         .form-group label {
             display: block;
             font-size: 15px;
@@ -128,275 +100,233 @@
             background: #F9FAFB;
         }
 
-        .form-input:focus { border-color: var(--primary-blue); background: white; }
-
-        .category-tab {
-            padding: 10px 22px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 900;
-            border: 3px solid #F1F2F6;
-            background: white;
-            color: #636E72;
-            transition: 0.3s;
-        }
-
-        .category-tab.active {
-            background: var(--primary-orange);
-            color: white;
-            border-color: var(--primary-orange);
-            transform: translateY(-4px);
-            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.4);
-        }
-
-        /* 時間軸裝飾 */
-        .timeline-item {
-            position: relative;
-            padding-left: 35px;
-            border-left: 4px dashed #DFE6E9;
-            margin-left: 12px;
-            padding-bottom: 25px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -14px; top: 0;
-            width: 24px; height: 24px;
-            background: white;
-            border: 5px solid var(--primary-green);
-            border-radius: 50%;
-        }
-
-        /* 底部導航 - 繽紛浮動 */
-        .bottom-nav {
-            position: fixed;
-            bottom: 20px; left: 20px; right: 20px;
-            height: 75px;
-            background: #2D3436;
-            border-radius: 30px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .nav-item { color: #636E72; font-size: 24px; cursor: pointer; transition: 0.3s; }
-        .nav-item.active { color: var(--primary-yellow); transform: scale(1.2); }
-
-        .btn-action { width: 40px; height: 40px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .btn-action { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: 0.2s; }
         .btn-edit { background: #E3F2FD; color: #0984E3; border: 2px solid #74B9FF; }
         .btn-delete { background: #FFEBEE; color: #D63031; border: 2px solid #FF7675; }
 
-        .pet-group-header {
+        .type-btn {
+            flex: 1; padding: 15px; border-radius: 20px; font-weight: 900; border: 3px solid #F1F2F6; transition: 0.2s;
+        }
+        .type-btn.selected {
+            border-color: var(--primary-yellow); background: #FFF9E6; color: #D1A507;
+        }
+
+        .btn-main {
+            background: var(--primary-green); color: white; padding: 10px 20px; border-radius: 18px; font-weight: 900; box-shadow: 0 4px 0px #10AC84;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0 15px 0;
+            scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-item {
+            padding: 8px 20px;
             background: white;
             border: 3px solid #F1F2F6;
-            padding: 8px 20px;
             border-radius: 20px;
+            font-weight: 900;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #636E72;
+        }
+        .filter-item.active {
+            background: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+            box-shadow: 0 4px 0 #d35400;
+        }
+
+        .hidden-item { display: none !important; }
+
+        .pet-tag {
+            display: inline-block;
+            background: #f1f2f6;
+            color: #2d3436;
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 900;
+            margin-top: 4px;
+        }
+        
+        .time-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #F9FAFB;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 2px solid #F1F2F6;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .time-checkbox input { accent-color: var(--primary-orange); width: 16px; height: 16px; }
+
+        /* 樹狀圖/時間軸樣式 */
+        #schedule-list {
+            position: relative;
+            padding-left: 24px; /* 留出左側線條空間 */
+        }
+        #schedule-list::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 10px;
+            bottom: 20px;
+            width: 4px;
+            background-color: #E2E8F0;
+            border-radius: 4px;
+            z-index: 0;
+        }
+        
+        .task-item {
+            position: relative;
+            z-index: 1;
+        }
+        /* 時間軸節點 */
+        .task-item::after {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            background-color: var(--primary-orange);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #E2E8F0;
+        }
+
+        .supp-tag {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-            font-weight: 900;
-            color: #2D3436;
-            box-shadow: 4px 4px 0px #F1F2F6;
+            gap: 4px;
+            background: #EBF8FF;
+            color: #3182CE;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 4px;
+            margin-right: 4px;
         }
-
-        /* 自定義按鈕風格 */
-        .btn-main {
-            background: var(--primary-green);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 18px;
-            font-weight: 900;
-            box-shadow: 0 4px 0px #10AC84;
-            transition: 0.1s;
-        }
-        .btn-main:active { transform: translateY(3px); box-shadow: 0 1px 0px #10AC84; }
-
     </style>
 </head>
 <body>
 
-    <!-- 側邊選單 -->
-    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
-    <div id="sidebar">
-        <div class="flex flex-col h-full">
-            <div class="mb-12">
-                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-indigo-600 text-3xl mb-4 shadow-xl">
-                    <i class="fas fa-paw"></i>
-                </div>
-                <h3 class="text-2xl font-black italic">PetPulse!</h3>
-            </div>
-            <ul class="space-y-8">
-                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-home w-8"></i> 首頁回顧</li>
-                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-dog w-8"></i> 毛孩大軍</li>
-                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-medal w-8"></i> 成就解鎖</li>
-                <li class="flex items-center gap-5 text-xl font-bold hover:text-yellow-400 cursor-pointer transition-colors" onclick="toggleSidebar()"><i class="fas fa-heart w-8"></i> 愛心紀錄</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- 彈窗系統 -->
     <div id="modal-overlay" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-2xl font-black text-gray-800" id="modal-title">標題</h3>
-                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-full text-gray-500 text-xl font-black">&times;</button>
+                <button onclick="closeModal()" class="text-2xl font-black text-gray-400">&times;</button>
             </div>
-            <div id="modal-body" class="space-y-6">
-                <!-- 由 JS 生成 -->
-            </div>
+            <div id="modal-body"></div>
             <div class="mt-10 flex gap-4">
-                <button onclick="closeModal()" class="flex-1 py-4 bg-gray-100 rounded-2xl font-black text-gray-500">下次再說</button>
-                <button onclick="closeModal()" class="flex-1 py-4 bg-blue-500 text-white rounded-2xl font-black shadow-[0_5px_0_#0984E3] active:translate-y-1 active:shadow-none transition-all">太棒了，儲存！</button>
+                <button onclick="closeModal()" class="flex-1 py-4 bg-gray-100 rounded-2xl font-black text-gray-500">取消</button>
+                <button id="modal-confirm-btn" class="flex-1 py-4 bg-blue-500 text-white rounded-2xl font-black shadow-[0_5px_0_#0984E3]">儲存</button>
             </div>
         </div>
     </div>
 
-    <!-- 頁首 -->
     <header>
-        <div class="flex items-center gap-4">
-            <button onclick="toggleSidebar()" class="w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center text-white shadow-[0_4px_0_#341f97] active:translate-y-1 active:shadow-none transition-all">
-                <i class="fas fa-bars text-xl"></i>
-            </button>
-            <span class="font-black text-2xl tracking-tighter text-gray-800 uppercase">Pet<span class="text-orange-500">Pulse</span>✨</span>
-        </div>
-        <!-- 已移除右上角頭像圖案 -->
+        <span class="font-black text-2xl tracking-tighter text-gray-800 uppercase">Pet<span class="text-orange-500">Pulse</span>✨</span>
     </header>
 
     <main class="container">
-        <!-- 1. 寵物檔案 -->
+        <!-- 1. 毛小孩 -->
         <section class="mb-10">
-            <div class="flex justify-between items-center mb-5 px-1">
-                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
-                    <span class="w-8 h-8 bg-green-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-id-card"></i></span>
-                    毛小孩
-                </h2>
-                <button onclick="openPetModal()" class="text-green-600 text-sm font-black bg-green-100 border-2 border-green-200 px-4 py-2 rounded-2xl active:scale-95 transition-all">
-                    + 新成員
-                </button>
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-xl font-black flex items-center gap-3"><i class="fas fa-paw text-green-500"></i>我的寶貝</h2>
+                <button onclick="openPetModal()" class="text-green-600 text-sm font-black bg-green-100 px-4 py-2 rounded-2xl border-2 border-green-200">+ 新成員</button>
             </div>
-
-            <div class="cute-card">
-                <div class="flex items-center justify-between">
-                    <div class="flex gap-5 items-center">
-                        <div class="w-20 h-20 rounded-3xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-4xl border-4 border-white shadow-lg">
-                            <i class="fas fa-cat"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h3 class="text-2xl font-black">Mochi</h3>
-                                <span class="bg-blue-500 text-white text-[10px] px-3 py-1 rounded-full font-black">小男生</span>
-                            </div>
-                            <p class="text-xs text-gray-400 font-bold mt-1"># CAT-MOCHI-01</p>
-                            <div class="inline-block bg-orange-100 text-orange-600 text-xs font-black px-3 py-1 rounded-lg mt-2">
-                                🎂 2022-05-12 (2歲)
+            <div id="pet-list">
+                <div class="cute-card pet-item" id="pet-mochi" data-id="pet-mochi" data-name="Mochi" data-type="cat" data-gender="男生" data-pid="CAT001" data-birth="2022-05-12">
+                    <div class="flex items-center justify-between">
+                        <div class="flex gap-4 items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-3xl border-2 border-white"><i class="fas fa-cat"></i></div>
+                            <div>
+                                <h3 class="text-xl font-black">Mochi</h3>
+                                <div class="flex gap-1 mt-1">
+                                    <span class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full">貓咪</span>
+                                    <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">男生</span>
+                                </div>
+                                <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
+                                    <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: CAT001</p>
+                                    <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>2022-05-12</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <button onclick="openPetModal('Mochi')" class="btn-action btn-edit">
-                        <i class="fas fa-magic"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. 保健品管理 -->
-        <section class="mb-10">
-            <div class="flex justify-between items-center mb-5 px-1">
-                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
-                    <span class="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-pills"></i></span>
-                    營養補給站
-                </h2>
-                <button onclick="openSupplementModal()" class="btn-main">
-                    + 增加補品
-                </button>
-            </div>
-
-            <div class="flex gap-3 mb-6 overflow-x-auto pb-4 no-scrollbar">
-                <button class="category-tab active" onclick="selectTab(this)">所有寶貝</button>
-                <button class="category-tab" onclick="selectTab(this)">Mochi 🐈</button>
-                <button class="category-tab" onclick="selectTab(this)">小黑 🐕</button>
-            </div>
-
-            <div class="cute-card" style="border-left: 10px solid var(--primary-green);">
-                <div class="flex justify-between items-start">
-                    <div class="flex gap-4">
-                        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-500 text-2xl border-2 border-green-100">
-                            <i class="fas fa-leaf"></i>
+                        <div class="flex gap-2">
+                            <button onclick="openPetModal('pet-mochi')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                            <button onclick="deletePet('pet-mochi')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
                         </div>
-                        <div>
-                            <h4 class="text-lg font-black text-gray-800">強力益生菌</h4>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded-md">1 匙 / 份</span>
-                                <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded-md">早・晚</span>
-                            </div>
-                            <p class="text-xs text-green-600 font-black mt-2 italic">「 混入晚餐罐頭中食用 」</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="openSupplementModal('強力益生菌')" class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
-                        <button class="btn-action btn-delete" onclick="confirm('真的要跟這個補品說再見嗎？')"><i class="fas fa-trash"></i></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. 今日日程 -->
+        <!-- 2. 補品 -->
         <section class="mb-10">
-            <div class="flex justify-between items-center mb-5 px-1">
-                <h2 class="text-xl font-black flex items-center gap-3 text-gray-800">
-                    <span class="w-8 h-8 bg-orange-400 rounded-lg flex items-center justify-center text-white text-sm"><i class="fas fa-star"></i></span>
-                    今日大計畫
-                </h2>
-                <button onclick="openScheduleModal()" class="bg-yellow-400 text-gray-800 px-5 py-2.5 rounded-2xl text-sm font-black shadow-[0_4px_0_#d1a507] active:translate-y-1 active:shadow-none transition-all">
-                    + 安排行程
-                </button>
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-xl font-black flex items-center gap-3"><i class="fas fa-pills text-blue-500"></i>營養補給</h2>
+                <button onclick="openSupplementModal()" class="btn-main">+ 增加補品</button>
             </div>
-
-            <!-- Mochi -->
-            <div class="mb-8">
-                <div class="pet-group-header">
-                    <span class="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-white text-[10px]"><i class="fas fa-cat"></i></span>
-                    Mochi 的小日常
-                </div>
-                <div class="cute-card">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <span class="text-sm font-black text-green-500 bg-green-50 px-3 py-1 rounded-full">08:30 早餐時刻</span>
-                        <div class="bg-gray-50 p-5 rounded-3xl mt-4 border-2 border-dashed border-gray-200">
-                            <p class="font-black text-gray-700 mb-3 text-lg">美味大餐 & 補品</p>
-                            <div class="flex flex-wrap gap-3">
-                                <label class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border-2 border-green-400 text-sm font-black text-green-600 shadow-sm cursor-pointer active:scale-95 transition-all">
-                                    <input type="checkbox" class="w-5 h-5 accent-green-500"> 益生菌 (1匙)
-                                </label>
+            <div class="filter-bar" id="supp-filter-bar">
+                <div class="filter-item active" onclick="filterData('supp', 'all', this)">全部</div>
+            </div>
+            <div id="supplement-list">
+                <div class="cute-card data-item supp-item" id="supp-1" data-pet="Mochi" data-name="強力益生菌" data-dose-amt="1" data-dose-unit="匙" data-freq="2" data-method="拌入罐頭" data-time="早,晚" style="border-left: 8px solid var(--primary-green);">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-500 text-xl"><i class="fas fa-leaf"></i></div>
+                            <div>
+                                <h4 class="text-lg font-black title-field">強力益生菌</h4>
+                                <div class="pet-tag"><i class="fas fa-tag mr-1"></i>Mochi</div>
+                                <p class="text-xs font-bold text-gray-500 mt-2 desc-field">1 匙 / 早,晚 / 拌入罐頭</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="timeline-item" style="padding-bottom: 0;">
-                        <div class="timeline-dot" style="border-color: var(--primary-blue);"></div>
-                        <span class="text-sm font-black text-blue-500 bg-blue-50 px-3 py-1 rounded-full">19:00 放鬆時間</span>
-                        <div class="bg-blue-50/50 p-5 rounded-3xl mt-4 border-2 border-dashed border-blue-200">
-                            <p class="font-black text-gray-700 text-lg">梳毛毛 & 玩躲貓貓</p>
+                        <div class="flex gap-2">
+                            <button onclick="openSupplementModal('supp-1')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                            <button onclick="deleteElement('supp-1')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- 小黑 -->
-            <div>
-                <div class="pet-group-header">
-                    <span class="w-6 h-6 bg-orange-400 rounded-full flex items-center justify-center text-white text-[10px]"><i class="fas fa-dog"></i></span>
-                    小黑 的小日常
-                </div>
-                <div class="cute-card">
-                    <div class="timeline-item" style="border-left-color: var(--primary-orange); padding-bottom: 0;">
-                        <div class="timeline-dot" style="border-color: var(--primary-orange);"></div>
-                        <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full">11:00 外出冒險</span>
-                        <div class="bg-orange-50/50 p-5 rounded-3xl mt-4 border-2 border-dashed border-orange-200">
-                            <p class="font-black text-gray-700 text-lg">公園跑跑大作戰 🌳</p>
-                            <p class="text-xs text-orange-600 font-bold mt-2">✨ 裝備確認：牽繩、飲用水、點心</p>
+        <!-- 3. 日程 (樹狀時間軸) -->
+        <section class="mb-10">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-xl font-black flex items-center gap-3"><i class="fas fa-star text-orange-500"></i>今日日程</h2>
+                <button onclick="openScheduleModal()" class="bg-yellow-400 text-gray-800 px-4 py-2 rounded-2xl text-sm font-black shadow-[0_4px_0_#d1a507]">+ 安排行程</button>
+            </div>
+            <div class="filter-bar" id="task-filter-bar">
+                <div class="filter-item active" onclick="filterData('task', 'all', this)">全部</div>
+            </div>
+            <!-- 時間軸容器 -->
+            <div id="schedule-list">
+                <div class="cute-card data-item task-item" id="task-1" data-pet="Mochi" data-supps="強力益生菌">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full title-field">08:30 早餐</span>
+                            <div class="mt-2 text-xs font-bold text-gray-400 pet-field">對象：Mochi</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openScheduleModal('task-1')" class="btn-action btn-edit"><i class="fas fa-pen text-xs"></i></button>
+                            <button onclick="deleteElement('task-1')" class="btn-action btn-delete"><i class="fas fa-trash text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
+                        <p class="font-bold text-gray-600 desc-field">餵食 Mochi 並拌入益生菌</p>
+                        <div class="supps-display mt-2">
+                            <span class="supp-tag"><i class="fas fa-capsules"></i> 強力益生菌</span>
                         </div>
                     </div>
                 </div>
@@ -404,178 +334,456 @@
         </section>
     </main>
 
-    <!-- 導航列 -->
-    <nav class="bottom-nav">
-        <a class="nav-item active" onclick="setActiveNav(this)"><i class="fas fa-home"></i></a>
-        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-bone"></i></a>
-        <div onclick="openScheduleModal()" class="w-16 h-16 bg-orange-500 rounded-3xl flex items-center justify-center text-white shadow-[0_6px_0_#d35400] -mt-10 border-4 border-white active:translate-y-1 active:shadow-none transition-all">
-            <i class="fas fa-plus text-2xl"></i>
-        </div>
-        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-calendar-alt"></i></a>
-        <a class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-user-circle"></i></a>
-    </nav>
-
     <script>
-        // 側邊欄控制
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            sidebar.classList.toggle('active');
-            overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
-        }
-
-        // 導航啟動
-        function setActiveNav(el) {
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            el.classList.add('active');
-        }
-
-        // 標籤切換
-        function selectTab(el) {
-            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-        }
-
-        // 彈窗邏輯
         const modal = document.getElementById('modal-overlay');
         const modalBody = document.getElementById('modal-body');
         const modalTitle = document.getElementById('modal-title');
+        const confirmBtn = document.getElementById('modal-confirm-btn');
 
-        function openModal() { modal.style.display = 'flex'; }
         function closeModal() { modal.style.display = 'none'; }
+        function openModal() { modal.style.display = 'flex'; }
 
-        // --- 表單生成 ---
+        function deleteElement(id) {
+            if(confirm('確定要刪除這筆資料嗎？')) {
+                document.getElementById(id)?.remove();
+            }
+        }
 
-        function openPetModal(name = '') {
-            modalTitle.innerText = name ? '✨ 修改毛孩資訊' : '🐶 新增毛孩檔案';
+        function deletePet(id) {
+            if(confirm('刪除寵物將會無法過濾該寵物的資料，確定嗎？')) {
+                document.getElementById(id)?.remove();
+                updateFilterBars();
+            }
+        }
+
+        function filterData(type, petName, el) {
+            const bar = el.parentElement;
+            bar.querySelectorAll('.filter-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+
+            const items = document.querySelectorAll(`.${type}-item`);
+            items.forEach(item => {
+                if (petName === 'all' || item.getAttribute('data-pet') === petName) {
+                    item.classList.remove('hidden-item');
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+        }
+
+        function updateFilterBars() {
+            const pets = document.querySelectorAll('.pet-item');
+            const bars = ['supp-filter-bar', 'task-filter-bar'];
+            
+            bars.forEach(barId => {
+                const bar = document.getElementById(barId);
+                const prefix = barId.split('-')[0];
+                let html = `<div class="filter-item active" onclick="filterData('${prefix}', 'all', this)">全部</div>`;
+                pets.forEach(pet => {
+                    const name = pet.getAttribute('data-name');
+                    html += `<div class="filter-item" onclick="filterData('${prefix}', '${name}', this)">${name}</div>`;
+                });
+                bar.innerHTML = html;
+            });
+        }
+
+        function getPetOptions() {
+            const pets = document.querySelectorAll('.pet-item');
+            if (pets.length === 0) return '<option value="">請先新增寵物</option>';
+            let options = '';
+            pets.forEach(pet => {
+                const name = pet.getAttribute('data-name');
+                options += `<option value="${name}">${name}</option>`;
+            });
+            return options;
+        }
+
+        // 獲取某隻寵物的補品清單 checkbox HTML
+        function getSupplementsByPet(petName, selectedSuppsStr = '') {
+            const supps = document.querySelectorAll('.supp-item');
+            let html = '';
+            const selectedArr = selectedSuppsStr ? selectedSuppsStr.split(',') : [];
+
+            let count = 0;
+            supps.forEach(supp => {
+                if (supp.dataset.pet === petName) {
+                    const name = supp.dataset.name;
+                    const isChecked = selectedArr.includes(name) ? 'checked' : '';
+                    html += `
+                        <label class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                            <input type="checkbox" value="${name}" class="supp-check w-4 h-4 accent-blue-500" ${isChecked}> 
+                            <span class="text-sm font-bold text-gray-700">${name}</span>
+                        </label>`;
+                    count++;
+                }
+            });
+            
+            if (count === 0) return '<p class="text-gray-400 text-sm font-bold col-span-2 text-center py-2">目前無可用營養品，請先新增</p>';
+            return html;
+        }
+
+        let selectedType = 'cat';
+        function setType(type) {
+            selectedType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('type-' + type).classList.add('selected');
+        }
+
+        // --- 自動排序功能 ---
+        function sortSchedule() {
+            const list = document.getElementById('schedule-list');
+            const items = Array.from(list.getElementsByClassName('task-item'));
+            
+            // 依照 title-field 開頭的時間字串 (例如 "08:30") 排序
+            items.sort((a, b) => {
+                const timeA = a.querySelector('.title-field').innerText.split(' ')[0] || '';
+                const timeB = b.querySelector('.title-field').innerText.split(' ')[0] || '';
+                return timeA.localeCompare(timeB);
+            });
+            
+            // 重新插入DOM
+            items.forEach(item => list.appendChild(item));
+        }
+
+        // 1. 新增/修改寵物
+        function openPetModal(editId = '') {
+            const isEdit = !!editId;
+            const editEl = isEdit ? document.getElementById(editId) : null;
+            const currentGender = isEdit ? editEl.dataset.gender : '男生';
+            
+            modalTitle.innerText = isEdit ? '修改寶貝資料' : '新增寶貝';
             modalBody.innerHTML = `
                 <div class="form-group">
                     <label>種類</label>
-                    <div class="flex gap-4">
-                        <button class="flex-1 py-4 border-4 border-yellow-400 bg-yellow-50 rounded-2xl text-yellow-700 font-black shadow-[0_4px_0_#FECA57]">貓咪</button>
-                        <button class="flex-1 py-4 border-4 border-gray-100 rounded-2xl text-gray-400 font-black">狗狗</button>
+                    <div class="flex gap-3">
+                        <button id="type-cat" onclick="setType('cat')" class="type-btn ${(!isEdit || editEl.dataset.type === 'cat') ? 'selected' : ''}"><i class="fas fa-cat mr-2"></i>貓咪</button>
+                        <button id="type-dog" onclick="setType('dog')" class="type-btn ${(isEdit && editEl.dataset.type === 'dog') ? 'selected' : ''}"><i class="fas fa-dog mr-2"></i>狗狗</button>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
-                        <label>超酷名字</label>
-                        <input type="text" class="form-input" placeholder="叫什麼好呢？" value="${name}">
+                        <label>名字</label>
+                        <input type="text" id="pet-name-input" class="form-input" placeholder="名字" value="${isEdit ? editEl.dataset.name : ''}">
                     </div>
                     <div class="form-group">
                         <label>性別</label>
-                        <select class="form-input">
-                            <option>小男生</option>
-                            <option>小女生</option>
+                        <select id="pet-gender-input" class="form-input">
+                            <option value="男生" ${currentGender === '男生' ? 'selected' : ''}>男生</option>
+                            <option value="女生" ${currentGender === '女生' ? 'selected' : ''}>女生</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>寵物身分證 ID</label>
-                    <input type="text" class="form-input" placeholder="例：PET-12345">
+                    <label>ID (晶片號碼)</label>
+                    <input type="text" id="pet-id-input" class="form-input" placeholder="例: CAT123456" value="${isEdit ? (editEl.dataset.pid || '') : ''}">
                 </div>
                 <div class="form-group">
-                    <label>重要生日</label>
-                    <input type="date" class="form-input">
+                    <label>生日</label>
+                    <input type="date" id="pet-birth-input" class="form-input" value="${isEdit ? (editEl.dataset.birth || '') : ''}">
                 </div>
             `;
+            
+            confirmBtn.onclick = () => {
+                const name = document.getElementById('pet-name-input').value;
+                const gender = document.getElementById('pet-gender-input').value;
+                const pid = document.getElementById('pet-id-input').value;
+                const birth = document.getElementById('pet-birth-input').value;
+
+                if(!name) return alert('請輸入名字');
+                
+                const displayInfo = `
+                    <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: ${pid || '無'}</p>
+                    <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>${birth || '未設定'}</p>
+                `;
+
+                if (isEdit) {
+                    editEl.dataset.name = name;
+                    editEl.dataset.type = selectedType;
+                    editEl.dataset.gender = gender;
+                    editEl.dataset.pid = pid;
+                    editEl.dataset.birth = birth;
+                    editEl.querySelector('h3').innerText = name;
+                    editEl.querySelector('.bg-blue-500').innerText = selectedType === 'cat' ? '貓咪' : '狗狗';
+                    editEl.querySelector('.bg-gray-200').innerText = gender;
+                    editEl.querySelector('.fa-cat, .fa-dog').className = `fas fa-${selectedType === 'cat' ? 'cat' : 'dog'}`;
+                    
+                    const infoDiv = editEl.querySelector('.mt-2.text-xs');
+                    if(infoDiv) {
+                        infoDiv.innerHTML = displayInfo;
+                    } else {
+                        const textContainer = editEl.querySelector('div > div:nth-child(2)');
+                        textContainer.insertAdjacentHTML('beforeend', `<div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">${displayInfo}</div>`);
+                    }
+
+                } else {
+                    const id = 'pet-' + Date.now();
+                    const icon = selectedType === 'cat' ? 'fa-cat' : 'fa-dog';
+                    const label = selectedType === 'cat' ? '貓咪' : '狗狗';
+                    const html = `
+                        <div class="cute-card pet-item" id="${id}" data-id="${id}" data-name="${name}" data-type="${selectedType}" data-gender="${gender}" data-pid="${pid}" data-birth="${birth}">
+                            <div class="flex items-center justify-between">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-3xl border-2 border-white"><i class="fas ${icon}"></i></div>
+                                    <div>
+                                        <h3 class="text-xl font-black">${name}</h3>
+                                        <div class="flex gap-1 mt-1">
+                                            <span class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full">${label}</span>
+                                            <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">${gender}</span>
+                                        </div>
+                                        <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
+                                            ${displayInfo}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openPetModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                                    <button onclick="deletePet('${id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>`;
+                    document.getElementById('pet-list').insertAdjacentHTML('beforeend', html);
+                }
+                updateFilterBars();
+                closeModal();
+            };
             openModal();
         }
 
-        function openSupplementModal(sName = '') {
-            modalTitle.innerText = sName ? '✨ 修改補品資訊' : '💊 新增營養補充';
+        // 2. 新增/修改補品
+        function openSupplementModal(editId = '') {
+            const isEdit = !!editId;
+            const editEl = isEdit ? document.getElementById(editId) : null;
+            const timeData = isEdit ? (editEl.dataset.time || '') : '早,晚';
+            const unitData = isEdit ? (editEl.dataset.doseUnit || '匙') : '匙';
+
+            modalTitle.innerText = isEdit ? '修改補品資訊' : '新增補品';
             modalBody.innerHTML = `
                 <div class="form-group">
-                    <label>誰要吃的？</label>
-                    <select class="form-input">
-                        <option>Mochi</option>
-                        <option>小黑</option>
-                    </select>
+                    <label>專屬寵物</label>
+                    <select id="supp-pet-select" class="form-input">${getPetOptions()}</select>
                 </div>
                 <div class="form-group">
                     <label>補品名稱</label>
-                    <input type="text" class="form-input" placeholder="例如：魚油、化毛膏" value="${sName}">
+                    <input type="text" id="supp-name-input" class="form-input" value="${isEdit ? editEl.dataset.name : ''}">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
-                        <label>每次劑量</label>
-                        <input type="number" class="form-input" value="1">
+                        <label>食用量</label>
+                        <input type="number" id="supp-amount-input" class="form-input" value="${isEdit ? editEl.dataset.doseAmt : '1'}">
                     </div>
                     <div class="form-group">
                         <label>單位</label>
-                        <select class="form-input">
-                            <option>匙</option>
-                            <option>克 (g)</option>
-                            <option>顆</option>
-                            <option>ml</option>
+                        <select id="supp-unit-input" class="form-input">
+                            <option value="匙" ${unitData === '匙' ? 'selected' : ''}>匙</option>
+                            <option value="克" ${unitData === '克' ? 'selected' : ''}>克 (g)</option>
+                            <option value="顆" ${unitData === '顆' ? 'selected' : ''}>顆</option>
+                            <option value="ml" ${unitData === 'ml' ? 'selected' : ''}>ml</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>哪時候吃？ (可複選)</label>
+                    <label>食用時段</label>
                     <div class="flex gap-3">
-                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
-                            <input type="checkbox" checked class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">早上</span>
-                        </label>
-                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
-                            <input type="checkbox" class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">中午</span>
-                        </label>
-                        <label class="flex-1 flex flex-col items-center p-3 bg-gray-50 rounded-2xl border-2 border-gray-100">
-                            <input type="checkbox" checked class="mb-2 w-5 h-5 accent-orange-500"> <span class="text-xs font-black">晚上</span>
-                        </label>
+                        <label class="time-checkbox"><input type="checkbox" class="time-check" value="早" ${timeData.includes('早')?'checked':''}> 早上</label>
+                        <label class="time-checkbox"><input type="checkbox" class="time-check" value="中" ${timeData.includes('中')?'checked':''}> 中午</label>
+                        <label class="time-checkbox"><input type="checkbox" class="time-check" value="晚" ${timeData.includes('晚')?'checked':''}> 晚上</label>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label>每天幾次？</label>
-                    <input type="number" class="form-input" value="2">
-                </div>
-                <div class="form-group">
-                    <label>怎麼吃最好？ (備註)</label>
-                    <input type="text" class="form-input" placeholder="例：拌入罐頭、飯後吃">
-                </div>
-            `;
-            openModal();
-        }
-
-        function openScheduleModal() {
-            modalTitle.innerText = '⭐ 安排今日大計畫';
-            modalBody.innerHTML = `
-                <div class="form-group">
-                    <label>為誰安排？</label>
-                    <select class="form-input">
-                        <option>Mochi</option>
-                        <option>小黑</option>
-                    </select>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
-                        <label>幾點開始？</label>
-                        <input type="time" class="form-input" value="08:00">
-                    </div>
-                    <div class="form-group">
-                        <label>任務種類</label>
-                        <select class="form-input">
-                            <option>🍽️ 吃大餐</option>
-                            <option>🌳 外出玩耍</option>
-                            <option>🚿 洗香香/梳毛</option>
-                            <option>💊 補給營養</option>
-                            <option>🩺 醫生看診</option>
-                        </select>
+                        <label>每日次數</label>
+                        <input type="number" id="supp-freq-input" class="form-input" value="${isEdit ? (editEl.dataset.freq || '2') : '2'}">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>活動內容說明</label>
-                    <input type="text" class="form-input" placeholder="要做什麼呢？">
-                </div>
-                <div class="form-group">
-                    <label>要配補品嗎？</label>
-                    <div class="p-4 bg-yellow-50 rounded-2xl border-2 border-dashed border-yellow-200">
-                        <label class="flex items-center gap-3 text-sm font-black"><input type="checkbox"> 益生菌 (Mochi)</label>
-                    </div>
+                    <label>食用方式</label>
+                    <input type="text" id="supp-method-input" class="form-input" placeholder="例如：拌入罐頭" value="${isEdit ? (editEl.dataset.method || '') : ''}">
                 </div>
             `;
+            if(isEdit) document.getElementById('supp-pet-select').value = editEl.dataset.pet;
+
+            confirmBtn.onclick = () => {
+                const petName = document.getElementById('supp-pet-select').value;
+                const name = document.getElementById('supp-name-input').value;
+                const amt = document.getElementById('supp-amount-input').value;
+                const unit = document.getElementById('supp-unit-input').value;
+                const freq = document.getElementById('supp-freq-input').value;
+                const method = document.getElementById('supp-method-input').value;
+                
+                const times = [];
+                document.querySelectorAll('.time-check:checked').forEach(cb => times.push(cb.value));
+                const timeStr = times.join(',');
+
+                if(!petName || !name) return alert('請填寫完整');
+                const displayStr = `${amt} ${unit} / ${timeStr.replace(/,/g, '、')} / ${method}`;
+
+                if (isEdit) {
+                    editEl.dataset.pet = petName;
+                    editEl.dataset.name = name;
+                    editEl.dataset.doseAmt = amt;
+                    editEl.dataset.doseUnit = unit;
+                    editEl.dataset.freq = freq;
+                    editEl.dataset.method = method;
+                    editEl.dataset.time = timeStr;
+                    
+                    editEl.querySelector('.title-field').innerText = name;
+                    editEl.querySelector('.pet-tag').innerHTML = `<i class="fas fa-tag mr-1"></i>${petName}`;
+                    editEl.querySelector('.desc-field').innerText = displayStr;
+                } else {
+                    const id = 'supp-' + Date.now();
+                    const html = `
+                        <div class="cute-card data-item supp-item" id="${id}" data-pet="${petName}" data-name="${name}" data-dose-amt="${amt}" data-dose-unit="${unit}" data-freq="${freq}" data-method="${method}" data-time="${timeStr}" style="border-left: 8px solid var(--primary-blue);">
+                            <div class="flex justify-between items-start">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500 text-xl"><i class="fas fa-capsules"></i></div>
+                                    <div>
+                                        <h4 class="text-lg font-black title-field">${name}</h4>
+                                        <div class="pet-tag"><i class="fas fa-tag mr-1"></i>${petName}</div>
+                                        <p class="text-xs font-bold text-gray-500 mt-2 desc-field">${displayStr}</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openSupplementModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                                    <button onclick="deleteElement('${id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>`;
+                    document.getElementById('supplement-list').insertAdjacentHTML('beforeend', html);
+                }
+                closeModal();
+            };
             openModal();
         }
-    </script>
 
+        // 3. 新增/修改日程 (加入營養品選擇 + 時間滑動輸入)
+        function openScheduleModal(editId = '') {
+            const isEdit = !!editId;
+            const editEl = isEdit ? document.getElementById(editId) : null;
+            const currentSupps = isEdit ? (editEl.dataset.supps || '') : '';
+            // 提取時間 HH:MM 供 input type="time" 使用
+            let currentTimeVal = '08:00';
+            let currentTitleSuffix = '早餐';
+            
+            if (isEdit) {
+                const fullTitle = editEl.querySelector('.title-field').innerText;
+                const parts = fullTitle.split(' ');
+                if (parts.length > 0) currentTimeVal = parts[0];
+                if (parts.length > 1) currentTitleSuffix = parts.slice(1).join(' ');
+            }
+
+            modalTitle.innerText = isEdit ? '修改日程安排' : '新增日程';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label>專屬寵物</label>
+                    <select id="task-pet-select" class="form-input">${getPetOptions()}</select>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label>時間</label>
+                        <input type="time" id="task-time-val" class="form-input" value="${currentTimeVal}">
+                    </div>
+                    <div class="form-group">
+                        <label>標題 (例: 散步)</label>
+                        <input type="text" id="task-title-suffix" class="form-input" value="${currentTitleSuffix}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>需搭配的營養品</label>
+                    <div id="task-supp-container" class="grid grid-cols-2 gap-2 mt-2">
+                        <!-- 動態載入 -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>詳細內容</label>
+                    <textarea id="task-desc-input" class="form-input">${isEdit ? editEl.querySelector('.desc-field').innerText : ''}</textarea>
+                </div>
+            `;
+            
+            const petSelect = document.getElementById('task-pet-select');
+            
+            // 監聽寵物變更，更新營養品清單
+            petSelect.addEventListener('change', (e) => {
+                const container = document.getElementById('task-supp-container');
+                container.innerHTML = getSupplementsByPet(e.target.value, isEdit && e.target.value === editEl.dataset.pet ? currentSupps : '');
+            });
+
+            // 初始化
+            if(isEdit) petSelect.value = editEl.dataset.pet;
+            // 觸發一次更新顯示營養品
+            const container = document.getElementById('task-supp-container');
+            container.innerHTML = getSupplementsByPet(petSelect.value, currentSupps);
+
+            confirmBtn.onclick = () => {
+                const petName = petSelect.value;
+                const timeVal = document.getElementById('task-time-val').value;
+                const titleSuffix = document.getElementById('task-title-suffix').value;
+                const desc = document.getElementById('task-desc-input').value;
+                
+                // 收集選中的營養品
+                const selectedSupps = [];
+                document.querySelectorAll('.supp-check:checked').forEach(cb => selectedSupps.push(cb.value));
+                const suppsStr = selectedSupps.join(',');
+                
+                // 產生營養品顯示 HTML
+                let suppsHtml = '';
+                selectedSupps.forEach(s => {
+                    suppsHtml += `<span class="supp-tag"><i class="fas fa-capsules"></i> ${s}</span>`;
+                });
+                if (suppsHtml) suppsHtml = `<div class="supps-display mt-2">${suppsHtml}</div>`;
+
+                if(!petName || !timeVal || !titleSuffix) return alert('請填寫完整');
+                
+                const fullTitle = `${timeVal} ${titleSuffix}`;
+
+                if (isEdit) {
+                    editEl.dataset.pet = petName;
+                    editEl.dataset.supps = suppsStr;
+                    editEl.querySelector('.title-field').innerText = fullTitle;
+                    editEl.querySelector('.pet-field').innerText = `對象：${petName}`;
+                    editEl.querySelector('.desc-field').innerText = desc;
+                    
+                    // 更新營養品區塊
+                    const existingSuppsDiv = editEl.querySelector('.supps-display');
+                    if (existingSuppsDiv) {
+                        if (suppsHtml) existingSuppsDiv.outerHTML = suppsHtml;
+                        else existingSuppsDiv.remove();
+                    } else if (suppsHtml) {
+                        editEl.querySelector('.bg-gray-50').insertAdjacentHTML('beforeend', suppsHtml);
+                    }
+                    
+                } else {
+                    const id = 'task-' + Date.now();
+                    const html = `
+                        <div class="cute-card data-item task-item" id="${id}" data-pet="${petName}" data-supps="${suppsStr}">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full title-field">${fullTitle}</span>
+                                    <div class="mt-2 text-xs font-bold text-gray-400 pet-field">對象：${petName}</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openScheduleModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen text-xs"></i></button>
+                                    <button onclick="deleteElement('${id}')" class="btn-action btn-delete"><i class="fas fa-trash text-xs"></i></button>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
+                                <p class="font-bold text-gray-600 desc-field">${desc}</p>
+                                ${suppsHtml}
+                            </div>
+                        </div>`;
+                    document.getElementById('schedule-list').insertAdjacentHTML('beforeend', html);
+                }
+                
+                // 儲存後自動排序
+                sortSchedule();
+                closeModal();
+            };
+            openModal();
+        }
+
+        window.onload = function() {
+            updateFilterBars();
+            sortSchedule(); // 初始載入也排一次序
+        };
+    </script>
 </body>
 </html>
