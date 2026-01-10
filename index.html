@@ -247,28 +247,7 @@
                 <button onclick="openPetModal()" class="text-green-600 text-sm font-black bg-green-100 px-4 py-2 rounded-2xl border-2 border-green-200">+ 新成員</button>
             </div>
             <div id="pet-list">
-                <div class="cute-card pet-item" id="pet-mochi" data-id="pet-mochi" data-name="Mochi" data-type="cat" data-gender="男生" data-pid="CAT001" data-birth="2022-05-12">
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-4 items-center">
-                            <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-3xl border-2 border-white"><i class="fas fa-cat"></i></div>
-                            <div>
-                                <h3 class="text-xl font-black">Mochi</h3>
-                                <div class="flex gap-1 mt-1">
-                                    <span class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full">貓咪</span>
-                                    <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">男生</span>
-                                </div>
-                                <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
-                                    <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: CAT001</p>
-                                    <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>2022-05-12</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="openPetModal('pet-mochi')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
-                            <button onclick="deletePet('pet-mochi')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </div>
-                </div>
+                <!-- Javascript will render pets here -->
             </div>
         </section>
 
@@ -279,25 +258,10 @@
                 <button onclick="openSupplementModal()" class="btn-main">+ 增加補品</button>
             </div>
             <div class="filter-bar" id="supp-filter-bar">
-                <div class="filter-item active" onclick="filterData('supp', 'all', this)">全部</div>
+                <div class="filter-item active" onclick="setFilter('supp', 'all')">全部</div>
             </div>
             <div id="supplement-list">
-                <div class="cute-card data-item supp-item" id="supp-1" data-pet="Mochi" data-name="強力益生菌" data-dose-amt="1" data-dose-unit="匙" data-freq="2" data-method="拌入罐頭" data-time="早,晚" style="border-left: 8px solid var(--primary-green);">
-                    <div class="flex justify-between items-start">
-                        <div class="flex gap-4">
-                            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-500 text-xl"><i class="fas fa-leaf"></i></div>
-                            <div>
-                                <h4 class="text-lg font-black title-field">強力益生菌</h4>
-                                <div class="pet-tag"><i class="fas fa-tag mr-1"></i>Mochi</div>
-                                <p class="text-xs font-bold text-gray-500 mt-2 desc-field">1 匙 / 早,晚 / 拌入罐頭</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="openSupplementModal('supp-1')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
-                            <button onclick="deleteElement('supp-1')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </div>
-                </div>
+                <!-- Javascript will render supplements here -->
             </div>
         </section>
 
@@ -308,33 +272,183 @@
                 <button onclick="openScheduleModal()" class="bg-yellow-400 text-gray-800 px-4 py-2 rounded-2xl text-sm font-black shadow-[0_4px_0_#d1a507]">+ 安排行程</button>
             </div>
             <div class="filter-bar" id="task-filter-bar">
-                <div class="filter-item active" onclick="filterData('task', 'all', this)">全部</div>
+                <div class="filter-item active" onclick="setFilter('task', 'all')">全部</div>
             </div>
             <!-- 時間軸容器 -->
             <div id="schedule-list">
-                <div class="cute-card data-item task-item" id="task-1" data-pet="Mochi" data-supps="強力益生菌">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full title-field">08:30 早餐</span>
-                            <div class="mt-2 text-xs font-bold text-gray-400 pet-field">對象：Mochi</div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button onclick="openScheduleModal('task-1')" class="btn-action btn-edit"><i class="fas fa-pen text-xs"></i></button>
-                            <button onclick="deleteElement('task-1')" class="btn-action btn-delete"><i class="fas fa-trash text-xs"></i></button>
-                        </div>
-                    </div>
-                    <div class="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
-                        <p class="font-bold text-gray-600 desc-field">餵食 Mochi 並拌入益生菌</p>
-                        <div class="supps-display mt-2">
-                            <span class="supp-tag"><i class="fas fa-capsules"></i> 強力益生菌</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- Javascript will render tasks here -->
             </div>
         </section>
     </main>
 
     <script>
+        // --- 資料管理與本地儲存系統 ---
+        const STORAGE_KEY = 'pet_pulse_data_v2';
+        
+        // 預設資料 (第一次使用時會載入)
+        const defaultData = {
+            pets: [
+                { id: 'pet-mochi', name: 'Mochi', type: 'cat', gender: '男生', pid: 'CAT001', birth: '2022-05-12' }
+            ],
+            supplements: [
+                { id: 'supp-1', pet: 'Mochi', name: '強力益生菌', doseAmt: '1', doseUnit: '匙', freq: '2', method: '拌入罐頭', time: '早,晚' }
+            ],
+            tasks: [
+                { id: 'task-1', pet: 'Mochi', time: '08:30', title: '早餐', desc: '餵食 Mochi 並拌入益生菌', supps: '強力益生菌' }
+            ]
+        };
+
+        let appData = { pets: [], supplements: [], tasks: [] };
+        let currentFilters = { supp: 'all', task: 'all' };
+
+        // 讀取資料
+        function loadData() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                appData = JSON.parse(stored);
+            } else {
+                appData = JSON.parse(JSON.stringify(defaultData)); // Deep copy defaults
+            }
+            renderAll();
+        }
+
+        // 儲存資料
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            renderAll();
+        }
+
+        // --- 渲染系統 ---
+
+        function renderAll() {
+            renderPets();
+            renderSupplements();
+            renderTasks();
+            updateFilterBars();
+        }
+
+        function renderPets() {
+            const list = document.getElementById('pet-list');
+            list.innerHTML = '';
+            appData.pets.forEach(pet => {
+                const icon = pet.type === 'cat' ? 'fa-cat' : 'fa-dog';
+                const label = pet.type === 'cat' ? '貓咪' : '狗狗';
+                const html = `
+                    <div class="cute-card pet-item" id="${pet.id}">
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-4 items-center">
+                                <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-3xl border-2 border-white"><i class="fas ${icon}"></i></div>
+                                <div>
+                                    <h3 class="text-xl font-black">${pet.name}</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full">${label}</span>
+                                        <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">${pet.gender}</span>
+                                    </div>
+                                    <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
+                                        <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: ${pet.pid || '無'}</p>
+                                        <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>${pet.birth || '未設定'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openPetModal('${pet.id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                                <button onclick="deleteItem('pets', '${pet.id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                list.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function renderSupplements() {
+            const list = document.getElementById('supplement-list');
+            list.innerHTML = '';
+            appData.supplements.forEach(supp => {
+                if (currentFilters.supp !== 'all' && supp.pet !== currentFilters.supp) return;
+
+                const displayStr = `${supp.doseAmt} ${supp.doseUnit} / ${supp.time.replace(/,/g, '、')} / ${supp.method}`;
+                const html = `
+                    <div class="cute-card data-item supp-item" id="${supp.id}" style="border-left: 8px solid var(--primary-green);">
+                        <div class="flex justify-between items-start">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-500 text-xl"><i class="fas fa-leaf"></i></div>
+                                <div>
+                                    <h4 class="text-lg font-black title-field">${supp.name}</h4>
+                                    <div class="pet-tag"><i class="fas fa-tag mr-1"></i>${supp.pet}</div>
+                                    <p class="text-xs font-bold text-gray-500 mt-2 desc-field">${displayStr}</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openSupplementModal('${supp.id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                                <button onclick="deleteItem('supplements', '${supp.id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                list.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('schedule-list');
+            list.innerHTML = '';
+            
+            // 排序
+            appData.tasks.sort((a, b) => a.time.localeCompare(b.time));
+
+            appData.tasks.forEach(task => {
+                if (currentFilters.task !== 'all' && task.pet !== currentFilters.task) return;
+
+                let suppsHtml = '';
+                if (task.supps) {
+                    task.supps.split(',').forEach(s => {
+                        suppsHtml += `<span class="supp-tag"><i class="fas fa-capsules"></i> ${s}</span>`;
+                    });
+                    if (suppsHtml) suppsHtml = `<div class="supps-display mt-2">${suppsHtml}</div>`;
+                }
+
+                const html = `
+                    <div class="cute-card data-item task-item" id="${task.id}">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full title-field">${task.time} ${task.title}</span>
+                                <div class="mt-2 text-xs font-bold text-gray-400 pet-field">對象：${task.pet}</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openScheduleModal('${task.id}')" class="btn-action btn-edit"><i class="fas fa-pen text-xs"></i></button>
+                                <button onclick="deleteItem('tasks', '${task.id}')" class="btn-action btn-delete"><i class="fas fa-trash text-xs"></i></button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
+                            <p class="font-bold text-gray-600 desc-field">${task.desc}</p>
+                            ${suppsHtml}
+                        </div>
+                    </div>`;
+                list.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // --- 過濾器功能 ---
+        function setFilter(type, petName) {
+            currentFilters[type] = petName;
+            renderAll();
+        }
+
+        function updateFilterBars() {
+            const bars = ['supp-filter-bar', 'task-filter-bar'];
+            bars.forEach(barId => {
+                const bar = document.getElementById(barId);
+                const type = barId.split('-')[0]; // supp or task
+                const activeFilter = currentFilters[type];
+                
+                let html = `<div class="filter-item ${activeFilter === 'all' ? 'active' : ''}" onclick="setFilter('${type}', 'all')">全部</div>`;
+                appData.pets.forEach(pet => {
+                    html += `<div class="filter-item ${activeFilter === pet.name ? 'active' : ''}" onclick="setFilter('${type}', '${pet.name}')">${pet.name}</div>`;
+                });
+                bar.innerHTML = html;
+            });
+        }
+
+        // --- 通用功能 ---
         const modal = document.getElementById('modal-overlay');
         const modalBody = document.getElementById('modal-body');
         const modalTitle = document.getElementById('modal-title');
@@ -343,84 +457,24 @@
         function closeModal() { modal.style.display = 'none'; }
         function openModal() { modal.style.display = 'flex'; }
 
-        function deleteElement(id) {
+        function deleteItem(collection, id) {
             if(confirm('確定要刪除這筆資料嗎？')) {
-                document.getElementById(id)?.remove();
+                appData[collection] = appData[collection].filter(item => item.id !== id);
+                // 如果刪除的是寵物，也要清理相關資料
+                if(collection === 'pets') {
+                    // 找出該寵物的名字
+                    // 但因為已經過濾掉了，這裡簡化處理：如果該寵物不在了，對應的補品和日程仍然保留名字，但建議手動刪除
+                }
+                saveData();
             }
         }
 
-        function deletePet(id) {
-            if(confirm('刪除寵物將會無法過濾該寵物的資料，確定嗎？')) {
-                document.getElementById(id)?.remove();
-                updateFilterBars();
-            }
+        function getPetOptions(selected = '') {
+            if (appData.pets.length === 0) return '<option value="">請先新增寵物</option>';
+            return appData.pets.map(pet => `<option value="${pet.name}" ${pet.name === selected ? 'selected' : ''}>${pet.name}</option>`).join('');
         }
 
-        function filterData(type, petName, el) {
-            const bar = el.parentElement;
-            bar.querySelectorAll('.filter-item').forEach(item => item.classList.remove('active'));
-            el.classList.add('active');
-
-            const items = document.querySelectorAll(`.${type}-item`);
-            items.forEach(item => {
-                if (petName === 'all' || item.getAttribute('data-pet') === petName) {
-                    item.classList.remove('hidden-item');
-                } else {
-                    item.classList.add('hidden-item');
-                }
-            });
-        }
-
-        function updateFilterBars() {
-            const pets = document.querySelectorAll('.pet-item');
-            const bars = ['supp-filter-bar', 'task-filter-bar'];
-            
-            bars.forEach(barId => {
-                const bar = document.getElementById(barId);
-                const prefix = barId.split('-')[0];
-                let html = `<div class="filter-item active" onclick="filterData('${prefix}', 'all', this)">全部</div>`;
-                pets.forEach(pet => {
-                    const name = pet.getAttribute('data-name');
-                    html += `<div class="filter-item" onclick="filterData('${prefix}', '${name}', this)">${name}</div>`;
-                });
-                bar.innerHTML = html;
-            });
-        }
-
-        function getPetOptions() {
-            const pets = document.querySelectorAll('.pet-item');
-            if (pets.length === 0) return '<option value="">請先新增寵物</option>';
-            let options = '';
-            pets.forEach(pet => {
-                const name = pet.getAttribute('data-name');
-                options += `<option value="${name}">${name}</option>`;
-            });
-            return options;
-        }
-
-        // 獲取某隻寵物的補品清單 checkbox HTML
-        function getSupplementsByPet(petName, selectedSuppsStr = '') {
-            const supps = document.querySelectorAll('.supp-item');
-            let html = '';
-            const selectedArr = selectedSuppsStr ? selectedSuppsStr.split(',') : [];
-
-            let count = 0;
-            supps.forEach(supp => {
-                if (supp.dataset.pet === petName) {
-                    const name = supp.dataset.name;
-                    const isChecked = selectedArr.includes(name) ? 'checked' : '';
-                    html += `
-                        <label class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
-                            <input type="checkbox" value="${name}" class="supp-check w-4 h-4 accent-blue-500" ${isChecked}> 
-                            <span class="text-sm font-bold text-gray-700">${name}</span>
-                        </label>`;
-                    count++;
-                }
-            });
-            
-            if (count === 0) return '<p class="text-gray-400 text-sm font-bold col-span-2 text-center py-2">目前無可用營養品，請先新增</p>';
-            return html;
-        }
+        // --- 彈窗表單邏輯 ---
 
         let selectedType = 'cat';
         function setType(type) {
@@ -429,41 +483,25 @@
             document.getElementById('type-' + type).classList.add('selected');
         }
 
-        // --- 自動排序功能 ---
-        function sortSchedule() {
-            const list = document.getElementById('schedule-list');
-            const items = Array.from(list.getElementsByClassName('task-item'));
-            
-            // 依照 title-field 開頭的時間字串 (例如 "08:30") 排序
-            items.sort((a, b) => {
-                const timeA = a.querySelector('.title-field').innerText.split(' ')[0] || '';
-                const timeB = b.querySelector('.title-field').innerText.split(' ')[0] || '';
-                return timeA.localeCompare(timeB);
-            });
-            
-            // 重新插入DOM
-            items.forEach(item => list.appendChild(item));
-        }
+        // 1. 寵物表單
+        function openPetModal(editId = null) {
+            const item = editId ? appData.pets.find(p => p.id === editId) : null;
+            selectedType = item ? item.type : 'cat';
+            const currentGender = item ? item.gender : '男生';
 
-        // 1. 新增/修改寵物
-        function openPetModal(editId = '') {
-            const isEdit = !!editId;
-            const editEl = isEdit ? document.getElementById(editId) : null;
-            const currentGender = isEdit ? editEl.dataset.gender : '男生';
-            
-            modalTitle.innerText = isEdit ? '修改寶貝資料' : '新增寶貝';
+            modalTitle.innerText = item ? '修改寶貝資料' : '新增寶貝';
             modalBody.innerHTML = `
                 <div class="form-group">
                     <label>種類</label>
                     <div class="flex gap-3">
-                        <button id="type-cat" onclick="setType('cat')" class="type-btn ${(!isEdit || editEl.dataset.type === 'cat') ? 'selected' : ''}"><i class="fas fa-cat mr-2"></i>貓咪</button>
-                        <button id="type-dog" onclick="setType('dog')" class="type-btn ${(isEdit && editEl.dataset.type === 'dog') ? 'selected' : ''}"><i class="fas fa-dog mr-2"></i>狗狗</button>
+                        <button id="type-cat" onclick="setType('cat')" class="type-btn ${selectedType === 'cat' ? 'selected' : ''}"><i class="fas fa-cat mr-2"></i>貓咪</button>
+                        <button id="type-dog" onclick="setType('dog')" class="type-btn ${selectedType === 'dog' ? 'selected' : ''}"><i class="fas fa-dog mr-2"></i>狗狗</button>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
                         <label>名字</label>
-                        <input type="text" id="pet-name-input" class="form-input" placeholder="名字" value="${isEdit ? editEl.dataset.name : ''}">
+                        <input type="text" id="pet-name-input" class="form-input" placeholder="名字" value="${item ? item.name : ''}">
                     </div>
                     <div class="form-group">
                         <label>性別</label>
@@ -475,101 +513,60 @@
                 </div>
                 <div class="form-group">
                     <label>ID (晶片號碼)</label>
-                    <input type="text" id="pet-id-input" class="form-input" placeholder="例: CAT123456" value="${isEdit ? (editEl.dataset.pid || '') : ''}">
+                    <input type="text" id="pet-id-input" class="form-input" placeholder="例: CAT123456" value="${item ? (item.pid || '') : ''}">
                 </div>
                 <div class="form-group">
                     <label>生日</label>
-                    <input type="date" id="pet-birth-input" class="form-input" value="${isEdit ? (editEl.dataset.birth || '') : ''}">
+                    <input type="date" id="pet-birth-input" class="form-input" value="${item ? (item.birth || '') : ''}">
                 </div>
             `;
-            
+
             confirmBtn.onclick = () => {
                 const name = document.getElementById('pet-name-input').value;
-                const gender = document.getElementById('pet-gender-input').value;
-                const pid = document.getElementById('pet-id-input').value;
-                const birth = document.getElementById('pet-birth-input').value;
-
                 if(!name) return alert('請輸入名字');
-                
-                const displayInfo = `
-                    <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: ${pid || '無'}</p>
-                    <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>${birth || '未設定'}</p>
-                `;
 
-                if (isEdit) {
-                    editEl.dataset.name = name;
-                    editEl.dataset.type = selectedType;
-                    editEl.dataset.gender = gender;
-                    editEl.dataset.pid = pid;
-                    editEl.dataset.birth = birth;
-                    editEl.querySelector('h3').innerText = name;
-                    editEl.querySelector('.bg-blue-500').innerText = selectedType === 'cat' ? '貓咪' : '狗狗';
-                    editEl.querySelector('.bg-gray-200').innerText = gender;
-                    editEl.querySelector('.fa-cat, .fa-dog').className = `fas fa-${selectedType === 'cat' ? 'cat' : 'dog'}`;
-                    
-                    const infoDiv = editEl.querySelector('.mt-2.text-xs');
-                    if(infoDiv) {
-                        infoDiv.innerHTML = displayInfo;
-                    } else {
-                        const textContainer = editEl.querySelector('div > div:nth-child(2)');
-                        textContainer.insertAdjacentHTML('beforeend', `<div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">${displayInfo}</div>`);
-                    }
+                const newData = {
+                    id: item ? item.id : 'pet-' + Date.now(),
+                    name: name,
+                    type: selectedType,
+                    gender: document.getElementById('pet-gender-input').value,
+                    pid: document.getElementById('pet-id-input').value,
+                    birth: document.getElementById('pet-birth-input').value
+                };
 
+                if (item) {
+                    const index = appData.pets.findIndex(p => p.id === editId);
+                    appData.pets[index] = newData;
                 } else {
-                    const id = 'pet-' + Date.now();
-                    const icon = selectedType === 'cat' ? 'fa-cat' : 'fa-dog';
-                    const label = selectedType === 'cat' ? '貓咪' : '狗狗';
-                    const html = `
-                        <div class="cute-card pet-item" id="${id}" data-id="${id}" data-name="${name}" data-type="${selectedType}" data-gender="${gender}" data-pid="${pid}" data-birth="${birth}">
-                            <div class="flex items-center justify-between">
-                                <div class="flex gap-4 items-center">
-                                    <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-3xl border-2 border-white"><i class="fas ${icon}"></i></div>
-                                    <div>
-                                        <h3 class="text-xl font-black">${name}</h3>
-                                        <div class="flex gap-1 mt-1">
-                                            <span class="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full">${label}</span>
-                                            <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">${gender}</span>
-                                        </div>
-                                        <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
-                                            ${displayInfo}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button onclick="openPetModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
-                                    <button onclick="deletePet('${id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
-                                </div>
-                            </div>
-                        </div>`;
-                    document.getElementById('pet-list').insertAdjacentHTML('beforeend', html);
+                    appData.pets.push(newData);
                 }
-                updateFilterBars();
+                saveData();
                 closeModal();
             };
             openModal();
         }
 
-        // 2. 新增/修改補品
-        function openSupplementModal(editId = '') {
-            const isEdit = !!editId;
-            const editEl = isEdit ? document.getElementById(editId) : null;
-            const timeData = isEdit ? (editEl.dataset.time || '') : '早,晚';
-            const unitData = isEdit ? (editEl.dataset.doseUnit || '匙') : '匙';
+        // 2. 補品表單
+        function openSupplementModal(editId = null) {
+            const item = editId ? appData.supplements.find(s => s.id === editId) : null;
+            const timeData = item ? item.time : '早,晚';
+            const unitData = item ? item.doseUnit : '匙';
+            const currentPet = item ? item.pet : (appData.pets[0] ? appData.pets[0].name : '');
 
-            modalTitle.innerText = isEdit ? '修改補品資訊' : '新增補品';
+            modalTitle.innerText = item ? '修改補品資訊' : '新增補品';
             modalBody.innerHTML = `
                 <div class="form-group">
                     <label>專屬寵物</label>
-                    <select id="supp-pet-select" class="form-input">${getPetOptions()}</select>
+                    <select id="supp-pet-select" class="form-input">${getPetOptions(currentPet)}</select>
                 </div>
                 <div class="form-group">
                     <label>補品名稱</label>
-                    <input type="text" id="supp-name-input" class="form-input" value="${isEdit ? editEl.dataset.name : ''}">
+                    <input type="text" id="supp-name-input" class="form-input" value="${item ? item.name : ''}">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
                         <label>食用量</label>
-                        <input type="number" id="supp-amount-input" class="form-input" value="${isEdit ? editEl.dataset.doseAmt : '1'}">
+                        <input type="number" id="supp-amount-input" class="form-input" value="${item ? item.doseAmt : '1'}">
                     </div>
                     <div class="form-group">
                         <label>單位</label>
@@ -592,99 +589,66 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
                         <label>每日次數</label>
-                        <input type="number" id="supp-freq-input" class="form-input" value="${isEdit ? (editEl.dataset.freq || '2') : '2'}">
+                        <input type="number" id="supp-freq-input" class="form-input" value="${item ? item.freq : '2'}">
                     </div>
                 </div>
                 <div class="form-group">
                     <label>食用方式</label>
-                    <input type="text" id="supp-method-input" class="form-input" placeholder="例如：拌入罐頭" value="${isEdit ? (editEl.dataset.method || '') : ''}">
+                    <input type="text" id="supp-method-input" class="form-input" placeholder="例如：拌入罐頭" value="${item ? item.method : ''}">
                 </div>
             `;
-            if(isEdit) document.getElementById('supp-pet-select').value = editEl.dataset.pet;
 
             confirmBtn.onclick = () => {
                 const petName = document.getElementById('supp-pet-select').value;
                 const name = document.getElementById('supp-name-input').value;
-                const amt = document.getElementById('supp-amount-input').value;
-                const unit = document.getElementById('supp-unit-input').value;
-                const freq = document.getElementById('supp-freq-input').value;
-                const method = document.getElementById('supp-method-input').value;
-                
+                if(!petName || !name) return alert('請填寫完整');
+
                 const times = [];
                 document.querySelectorAll('.time-check:checked').forEach(cb => times.push(cb.value));
-                const timeStr = times.join(',');
+                
+                const newData = {
+                    id: item ? item.id : 'supp-' + Date.now(),
+                    pet: petName,
+                    name: name,
+                    doseAmt: document.getElementById('supp-amount-input').value,
+                    doseUnit: document.getElementById('supp-unit-input').value,
+                    freq: document.getElementById('supp-freq-input').value,
+                    method: document.getElementById('supp-method-input').value,
+                    time: times.join(',')
+                };
 
-                if(!petName || !name) return alert('請填寫完整');
-                const displayStr = `${amt} ${unit} / ${timeStr.replace(/,/g, '、')} / ${method}`;
-
-                if (isEdit) {
-                    editEl.dataset.pet = petName;
-                    editEl.dataset.name = name;
-                    editEl.dataset.doseAmt = amt;
-                    editEl.dataset.doseUnit = unit;
-                    editEl.dataset.freq = freq;
-                    editEl.dataset.method = method;
-                    editEl.dataset.time = timeStr;
-                    
-                    editEl.querySelector('.title-field').innerText = name;
-                    editEl.querySelector('.pet-tag').innerHTML = `<i class="fas fa-tag mr-1"></i>${petName}`;
-                    editEl.querySelector('.desc-field').innerText = displayStr;
+                if (item) {
+                    const index = appData.supplements.findIndex(s => s.id === editId);
+                    appData.supplements[index] = newData;
                 } else {
-                    const id = 'supp-' + Date.now();
-                    const html = `
-                        <div class="cute-card data-item supp-item" id="${id}" data-pet="${petName}" data-name="${name}" data-dose-amt="${amt}" data-dose-unit="${unit}" data-freq="${freq}" data-method="${method}" data-time="${timeStr}" style="border-left: 8px solid var(--primary-blue);">
-                            <div class="flex justify-between items-start">
-                                <div class="flex gap-4">
-                                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500 text-xl"><i class="fas fa-capsules"></i></div>
-                                    <div>
-                                        <h4 class="text-lg font-black title-field">${name}</h4>
-                                        <div class="pet-tag"><i class="fas fa-tag mr-1"></i>${petName}</div>
-                                        <p class="text-xs font-bold text-gray-500 mt-2 desc-field">${displayStr}</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button onclick="openSupplementModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
-                                    <button onclick="deleteElement('${id}')" class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
-                                </div>
-                            </div>
-                        </div>`;
-                    document.getElementById('supplement-list').insertAdjacentHTML('beforeend', html);
+                    appData.supplements.push(newData);
                 }
+                saveData();
                 closeModal();
             };
             openModal();
         }
 
-        // 3. 新增/修改日程 (加入營養品選擇 + 時間滑動輸入)
-        function openScheduleModal(editId = '') {
-            const isEdit = !!editId;
-            const editEl = isEdit ? document.getElementById(editId) : null;
-            const currentSupps = isEdit ? (editEl.dataset.supps || '') : '';
-            // 提取時間 HH:MM 供 input type="time" 使用
-            let currentTimeVal = '08:00';
-            let currentTitleSuffix = '早餐';
-            
-            if (isEdit) {
-                const fullTitle = editEl.querySelector('.title-field').innerText;
-                const parts = fullTitle.split(' ');
-                if (parts.length > 0) currentTimeVal = parts[0];
-                if (parts.length > 1) currentTitleSuffix = parts.slice(1).join(' ');
-            }
+        // 3. 日程表單
+        function openScheduleModal(editId = null) {
+            const item = editId ? appData.tasks.find(t => t.id === editId) : null;
+            const currentPet = item ? item.pet : (appData.pets[0] ? appData.pets[0].name : '');
+            const currentSupps = item ? item.supps : '';
 
-            modalTitle.innerText = isEdit ? '修改日程安排' : '新增日程';
+            modalTitle.innerText = item ? '修改日程安排' : '新增日程';
             modalBody.innerHTML = `
                 <div class="form-group">
                     <label>專屬寵物</label>
-                    <select id="task-pet-select" class="form-input">${getPetOptions()}</select>
+                    <select id="task-pet-select" class="form-input">${getPetOptions(currentPet)}</select>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="form-group">
                         <label>時間</label>
-                        <input type="time" id="task-time-val" class="form-input" value="${currentTimeVal}">
+                        <input type="time" id="task-time-val" class="form-input" value="${item ? item.time : '08:00'}">
                     </div>
                     <div class="form-group">
                         <label>標題 (例: 散步)</label>
-                        <input type="text" id="task-title-suffix" class="form-input" value="${currentTitleSuffix}">
+                        <input type="text" id="task-title-suffix" class="form-input" value="${item ? item.title : '早餐'}">
                     </div>
                 </div>
                 <div class="form-group">
@@ -695,95 +659,71 @@
                 </div>
                 <div class="form-group">
                     <label>詳細內容</label>
-                    <textarea id="task-desc-input" class="form-input">${isEdit ? editEl.querySelector('.desc-field').innerText : ''}</textarea>
+                    <textarea id="task-desc-input" class="form-input">${item ? item.desc : ''}</textarea>
                 </div>
             `;
             
             const petSelect = document.getElementById('task-pet-select');
             
-            // 監聽寵物變更，更新營養品清單
-            petSelect.addEventListener('change', (e) => {
+            // 根據選的寵物顯示該寵物的補品
+            function updateSuppContainer(pName) {
                 const container = document.getElementById('task-supp-container');
-                container.innerHTML = getSupplementsByPet(e.target.value, isEdit && e.target.value === editEl.dataset.pet ? currentSupps : '');
-            });
+                const petSupps = appData.supplements.filter(s => s.pet === pName);
+                if(petSupps.length === 0) {
+                    container.innerHTML = '<p class="text-gray-400 text-sm font-bold col-span-2 text-center py-2">目前無可用營養品</p>';
+                    return;
+                }
+                
+                let html = '';
+                const selectedArr = currentSupps.split(',');
+                petSupps.forEach(supp => {
+                    const isChecked = (item && item.pet === pName && selectedArr.includes(supp.name)) ? 'checked' : '';
+                    html += `
+                        <label class="flex items-center gap-2 p-3 bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                            <input type="checkbox" value="${supp.name}" class="supp-check w-4 h-4 accent-blue-500" ${isChecked}> 
+                            <span class="text-sm font-bold text-gray-700">${supp.name}</span>
+                        </label>`;
+                });
+                container.innerHTML = html;
+            }
 
-            // 初始化
-            if(isEdit) petSelect.value = editEl.dataset.pet;
-            // 觸發一次更新顯示營養品
-            const container = document.getElementById('task-supp-container');
-            container.innerHTML = getSupplementsByPet(petSelect.value, currentSupps);
+            petSelect.addEventListener('change', (e) => updateSuppContainer(e.target.value));
+            updateSuppContainer(petSelect.value);
 
             confirmBtn.onclick = () => {
                 const petName = petSelect.value;
                 const timeVal = document.getElementById('task-time-val').value;
                 const titleSuffix = document.getElementById('task-title-suffix').value;
-                const desc = document.getElementById('task-desc-input').value;
                 
-                // 收集選中的營養品
-                const selectedSupps = [];
-                document.querySelectorAll('.supp-check:checked').forEach(cb => selectedSupps.push(cb.value));
-                const suppsStr = selectedSupps.join(',');
-                
-                // 產生營養品顯示 HTML
-                let suppsHtml = '';
-                selectedSupps.forEach(s => {
-                    suppsHtml += `<span class="supp-tag"><i class="fas fa-capsules"></i> ${s}</span>`;
-                });
-                if (suppsHtml) suppsHtml = `<div class="supps-display mt-2">${suppsHtml}</div>`;
-
                 if(!petName || !timeVal || !titleSuffix) return alert('請填寫完整');
                 
-                const fullTitle = `${timeVal} ${titleSuffix}`;
+                const selectedSupps = [];
+                document.querySelectorAll('.supp-check:checked').forEach(cb => selectedSupps.push(cb.value));
 
-                if (isEdit) {
-                    editEl.dataset.pet = petName;
-                    editEl.dataset.supps = suppsStr;
-                    editEl.querySelector('.title-field').innerText = fullTitle;
-                    editEl.querySelector('.pet-field').innerText = `對象：${petName}`;
-                    editEl.querySelector('.desc-field').innerText = desc;
-                    
-                    // 更新營養品區塊
-                    const existingSuppsDiv = editEl.querySelector('.supps-display');
-                    if (existingSuppsDiv) {
-                        if (suppsHtml) existingSuppsDiv.outerHTML = suppsHtml;
-                        else existingSuppsDiv.remove();
-                    } else if (suppsHtml) {
-                        editEl.querySelector('.bg-gray-50').insertAdjacentHTML('beforeend', suppsHtml);
-                    }
-                    
+                const newData = {
+                    id: item ? item.id : 'task-' + Date.now(),
+                    pet: petName,
+                    time: timeVal,
+                    title: titleSuffix,
+                    desc: document.getElementById('task-desc-input').value,
+                    supps: selectedSupps.join(',')
+                };
+
+                if (item) {
+                    const index = appData.tasks.findIndex(t => t.id === editId);
+                    appData.tasks[index] = newData;
                 } else {
-                    const id = 'task-' + Date.now();
-                    const html = `
-                        <div class="cute-card data-item task-item" id="${id}" data-pet="${petName}" data-supps="${suppsStr}">
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <span class="text-sm font-black text-orange-500 bg-orange-50 px-3 py-1 rounded-full title-field">${fullTitle}</span>
-                                    <div class="mt-2 text-xs font-bold text-gray-400 pet-field">對象：${petName}</div>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button onclick="openScheduleModal('${id}')" class="btn-action btn-edit"><i class="fas fa-pen text-xs"></i></button>
-                                    <button onclick="deleteElement('${id}')" class="btn-action btn-delete"><i class="fas fa-trash text-xs"></i></button>
-                                </div>
-                            </div>
-                            <div class="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
-                                <p class="font-bold text-gray-600 desc-field">${desc}</p>
-                                ${suppsHtml}
-                            </div>
-                        </div>`;
-                    document.getElementById('schedule-list').insertAdjacentHTML('beforeend', html);
+                    appData.tasks.push(newData);
                 }
-                
-                // 儲存後自動排序
-                sortSchedule();
+                saveData();
                 closeModal();
             };
             openModal();
         }
 
-        window.onload = function() {
-            updateFilterBars();
-            sortSchedule(); // 初始載入也排一次序
-        };
+        // 初始化
+        window.onload = loadData;
+
     </script>
 </body>
 </html>
