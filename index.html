@@ -301,6 +301,20 @@
         let appData = { pets: [], supplements: [], tasks: [] };
         let currentFilters = { supp: 'all', task: 'all' };
 
+        // 計算年齡函數
+        function calculateAge(birthDateString) {
+            if (!birthDateString) return '未知';
+            const today = new Date();
+            const birthDate = new Date(birthDateString);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            if (age < 0) age = 0; // 避免未來日期導致負數
+            return age + ' 歲';
+        }
+
         // 讀取資料
         function loadData() {
             const stored = localStorage.getItem(STORAGE_KEY);
@@ -333,6 +347,8 @@
             appData.pets.forEach(pet => {
                 const icon = pet.type === 'cat' ? 'fa-cat' : 'fa-dog';
                 const label = pet.type === 'cat' ? '貓咪' : '狗狗';
+                const age = calculateAge(pet.birth); // 自動計算年齡
+
                 const html = `
                     <div class="cute-card pet-item" id="${pet.id}">
                         <div class="flex items-center justify-between">
@@ -345,8 +361,9 @@
                                         <span class="bg-gray-200 text-gray-600 text-[10px] px-2 py-0.5 rounded-full">${pet.gender}</span>
                                     </div>
                                     <div class="mt-2 text-xs font-bold text-gray-400 space-y-0.5">
+                                        <p class="pet-age-display"><i class="fas fa-hourglass-half mr-1 text-gray-300"></i>年齡: ${age}</p>
+                                        <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>生日: ${pet.birth || '未設定'}</p>
                                         <p class="pet-id-display"><i class="fas fa-id-card mr-1 text-gray-300"></i>ID: ${pet.pid || '無'}</p>
-                                        <p class="pet-birth-display"><i class="fas fa-birthday-cake mr-1 text-gray-300"></i>${pet.birth || '未設定'}</p>
                                     </div>
                                 </div>
                             </div>
@@ -572,6 +589,7 @@
                         <label>單位</label>
                         <select id="supp-unit-input" class="form-input">
                             <option value="匙" ${unitData === '匙' ? 'selected' : ''}>匙</option>
+                            <option value="包" ${unitData === '包' ? 'selected' : ''}>包</option>
                             <option value="克" ${unitData === '克' ? 'selected' : ''}>克 (g)</option>
                             <option value="顆" ${unitData === '顆' ? 'selected' : ''}>顆</option>
                             <option value="ml" ${unitData === 'ml' ? 'selected' : ''}>ml</option>
@@ -580,9 +598,10 @@
                 </div>
                 <div class="form-group">
                     <label>食用時段</label>
-                    <div class="flex gap-3">
+                    <div class="flex gap-3 flex-wrap">
                         <label class="time-checkbox"><input type="checkbox" class="time-check" value="早" ${timeData.includes('早')?'checked':''}> 早上</label>
                         <label class="time-checkbox"><input type="checkbox" class="time-check" value="中" ${timeData.includes('中')?'checked':''}> 中午</label>
+                        <label class="time-checkbox"><input type="checkbox" class="time-check" value="下午" ${timeData.includes('下午')?'checked':''}> 下午</label>
                         <label class="time-checkbox"><input type="checkbox" class="time-check" value="晚" ${timeData.includes('晚')?'checked':''}> 晚上</label>
                     </div>
                 </div>
